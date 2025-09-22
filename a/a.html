@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Set Cookie</title>
+  </head>
+  <body>
+    <h1>Site A: Setting the Cookie</h1>
+    <button onclick="setSharedCookie()">Set Shared Cookiesss</button>
+
+    <button onclick="navigate()">Set Cookie & Go to Site B</button>
+
+    <script>
+      function setSharedCookie() {
+        // Key part: Domain=.local.dev makes it accessible to all subdomains
+        document.cookie = "dark-theme=true; path=/; Domain=.local.test";
+        alert("Cookie set for .local.test!");
+      }
+
+      function navigate() {
+        window.location.href = "http://b.local.test:8081/b.html";
+      }
+    </script>
+  </body>
+</html>
